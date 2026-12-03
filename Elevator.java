@@ -8,8 +8,10 @@ public class Elevator{
 	}
 	 public boolean goTo(int floor){
 	 if (floor >= 1 && floor <= topFloor && floor != this.Floor){
-		 this.Floor = floor;
+		 
 		Travelled += Math.abs(floor - this.Floor);
+		this.Floor = floor;
+		
 		 return true;
 	 }
 	 return false;
