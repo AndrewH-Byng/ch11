@@ -40,10 +40,35 @@ public class Duration{
 		int m = this.minutes + other.minutes;
 		int s = this.seconds + other.seconds;
 		int h = this.hours + other.hours;
-		Duration n = new Duration(m,s,h);
+		Duration n = new Duration(h,m,s);
 		return n;
 	}
+	
+	private void normalize(){
+		this.seconds = seconds%60;
+		this.minutes = minutes%60 + seconds/60;
+		this.hours = hours + minutes/60;
+	}
+	
+	public void increment(int secs){
+		this.seconds += secs;
+		this.hours = hours + minutes/60;
+		this.minutes = minutes%60 + seconds/60;
+		this.seconds = seconds%60;
+		
 }
+	public boolean equals(Duration other){
+		if (this.getTotalSeconds() == other.getTotalSeconds()){
+		return true;
+	}
+	return false;
+}
+	public String toString(){
+		return String.format("%02d", hours) + ":" + String.format("%02d", minutes) + ":" + String.format("%02d", seconds);
+		
+}
+}
+	
 	
 		
 		
