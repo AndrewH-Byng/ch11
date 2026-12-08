@@ -28,7 +28,7 @@ public class Hero{
 	}
 	
 	public boolean isDefeated(){
-		if (Hp == 0){
+		if (Hp <= 0){
 			return true;
 	}
 	return false;
@@ -42,27 +42,29 @@ public class Hero{
 }
 	
 	public void heal(int amount){
+	if (Hp < 0){
 		if (Hp + amount < maxHp){
 		Hp += amount;
 	}else if (Hp + amount > maxHp){
 		Hp = maxHp;
 	}
 }
+}
 	
 	public boolean attack(Hero target){
-		if (this.getName().equals(target.getName())){
+		if (this.getName().equals(target.getName())||this.isDefeated()){
 			return false;
 		} else {
-			target.Hp -= this.power;
+			target.takeDamage(this.power);
 			return true; 
 		}
 	}
 	
 	public String toString(){
-		if (Hp == 0){
+		if (Hp <= 0){
 		return name + " [DEFEATED]";
 	}else{
-		return name + " [" + Hp + "/" + maxHp + "]" ;
+		return name + " [HP" + Hp + "/" + maxHp + "]" ;
 	}
 }
 }
